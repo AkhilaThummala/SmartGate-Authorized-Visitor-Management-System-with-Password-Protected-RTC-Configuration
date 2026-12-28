@@ -60,6 +60,8 @@ The system integrates the keypad, GPIO switches, RTC, LCD and UART peripherals w
 6. The administrator can request configuration access using the EINT1 switch.
 7. After successful password authentication, the administrator can modify RTC settings.
 8. All important events are transmitted through UART0.
+   <img width="1536" height="1024" alt="SmartGate System Architecture Diagram" src="https://github.com/user-attachments/assets/9f57f416-f140-43eb-b30d-29c7fbb0a184" />
+
 
 ## Administrator Authentication
 
