@@ -62,7 +62,8 @@ The system integrates the keypad, GPIO switches, RTC, LCD and UART peripherals w
 8. All important events are transmitted through UART0.
 
    
-![Uploading SmartGate System Architecture Diagram (1).png…]()
+<img width="1536" height="1024" alt="SmartGate System Architecture Diagram (1)" src="https://github.com/user-attachments/assets/9a0090e0-3763-435f-a305-271fb53eafe4" />
+
 
 
 ## Administrator Authentication
