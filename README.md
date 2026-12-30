@@ -129,6 +129,8 @@ UART communication is used to transmit visitor information to an external PC ter
 7. UART Communication Module
 8. Visitor Database Management
 
+<img width="1536" height="1024" alt="SmartGate System Architecture Diagram (1)" src="https://github.com/user-attachments/assets/1696af2b-2731-4841-8c3c-3c3134105ba4" />
+
 ## 7. Working Principle
 
 ### 7.1 System Initialization
