@@ -516,10 +516,10 @@ SmartGate/
 │   └── visitor-duration.jpg
 │
 ├── source/
-│   └── [Embedded C source files]
+│   └── 
 │
 └── docs/
-    └── [Project documentation]
+    └──
 ```
 
 
