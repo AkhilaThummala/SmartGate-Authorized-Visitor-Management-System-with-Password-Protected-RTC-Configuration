@@ -203,6 +203,19 @@ After initialization, the LCD displays the project name, time, date and visitor 
 4. The administrator enters the password using the keypad.
 5. The controller verifies the password.
 6. If authentication is successful, administrator mode is enabled.
+
+   <table>
+  <tr>
+    <td align="center">
+      <img width="578" height="281" alt="when Admin switch pressed" src="https://github.com/user-attachments/assets/d0a50558-9270-4469-80c9-0ea71b587179" />
+    </td>
+    <td align="center">
+      <img width="507" height="275" alt="admin_mode_menu" src="https://github.com/user-attachments/assets/b4202764-ffe4-4393-9636-6879b6f97157" />
+    </td>
+  </tr>
+</table>
+
+    
 7. The administrator can access RTC configuration options.
 
 ### 7.6 Date and Time Configuration
