@@ -128,9 +128,9 @@ UART communication is used to transmit visitor information to an external PC ter
 6. External Interrupt Module
 7. UART Communication Module
 8. Visitor Database Management
-
+<!--
 <img width="1536" height="1024" alt="SmartGate System Architecture Diagram (1)" src="https://github.com/user-attachments/assets/1696af2b-2731-4841-8c3c-3c3134105ba4" />
-
+-->
 ## 7. Working Principle
 
 ### 7.1 System Initialization
@@ -148,7 +148,7 @@ The following modules are initialized:
 - Timer
 
 After initialization, the LCD displays the project name, time, date and visitor count
-
+<!--
 <table>
   <tr>
     <td align="center">
@@ -162,7 +162,7 @@ After initialization, the LCD displays the project name, time, date and visitor 
   </tr>
 </table>
 
-
+-->
 ### 7.2 Visitor ID Verification
 
 1. The visitor enters their ID using the keypad.
@@ -175,14 +175,13 @@ After initialization, the LCD displays the project name, time, date and visitor 
 ### 7.3 Visitor Entry Process
 
 1. Press the entry switch (SW1).
-2. Enter the visitor ID.
-3. <img width="519" height="279" alt="when_Entry_switch_pressed" src="https://github.com/user-attachments/assets/621118c1-58b9-4ce2-ac57-59a0ab4f1b45" />
-4. The controller checks the visitor's authorization.
-5. The system checks whether the visitor is already inside.
-6. If the visitor is not inside, the entry is accepted.
-7. The current RTC timestamp is stored.
-8. The visitor status is updated to IN.
-10. The occupancy count is incremented.
+2. Enter the visitor ID. <!-- <img width="519" height="279" alt="when_Entry_switch_pressed" src="https://github.com/user-attachments/assets/621118c1-58b9-4ce2-ac57-59a0ab4f1b45" />   -->
+3. The controller checks the visitor's authorization.
+4. The system checks whether the visitor is already inside.
+5. If the visitor is not inside, the entry is accepted.
+6. The current RTC timestamp is stored.
+7. The visitor status is updated to IN.
+8. The occupancy count is incremented.
   
 ### 7.4 Visitor Exit Process
 
@@ -192,9 +191,10 @@ After initialization, the LCD displays the project name, time, date and visitor 
 4. If the visitor is inside, the exit is accepted.
 5. The current RTC timestamp is stored as the exit time.
 6. The visit duration is calculated.
-   <img width="524" height="274" alt="visitor_duration_after_exit" src="https://github.com/user-attachments/assets/3679468e-ff89-4ba7-96aa-d347cb7a25c5" />
+   <!-- <img width="524" height="274" alt="visitor_duration_after_exit" src="https://github.com/user-attachments/assets/3679468e-ff89-4ba7-96aa-d347cb7a25c5" />   -->
 7. The visitor status is updated to OUT.
-   <img width="550" height="262" alt="after_exit_ok" src="https://github.com/user-attachments/assets/82f1b7e5-54b4-499a-a024-3f3ab71dca8c" />
+  <!--
+   <img width="550" height="262" alt="after_exit_ok" src="https://github.com/user-attachments/assets/82f1b7e5-54b4-499a-a024-3f3ab71dca8c" />   -->
 8. The occupancy count is decremented.
 
 ### 7.5 Administrator Mode
@@ -205,7 +205,7 @@ After initialization, the LCD displays the project name, time, date and visitor 
 4. The administrator enters the password using the keypad.
 5. The controller verifies the password.
 6. If authentication is successful, administrator mode is enabled.
-
+<!--
    <table>
   <tr>
     <td align="center">
@@ -217,7 +217,7 @@ After initialization, the LCD displays the project name, time, date and visitor 
   </tr>
 </table>
 
-    
+    -->
 7. The administrator can access RTC configuration options.
 
 ### 7.6 Date and Time Configuration
@@ -335,43 +335,44 @@ This section contains the actual hardware implementation and LCD output photogra
 
 The project is implemented using an LPC2148 ARM7 development board. The board contains GPIO switches, LEDs, a keypad interface, an LCD interface and serial communication support.
 
-![LPC2148 Development Board Setup](images/01-system-home-menu.webp)
+<img width="1108" height="850" alt="Total_ckt" src="https://github.com/user-attachments/assets/e0625499-d544-4c38-a796-5b293648e46c" />
+
 
 ### 10.2 Visitor ID Entry
 
 The LCD prompts the visitor to enter their identification number before processing the entry or exit operation.
 
-![Visitor ID Entry](images/02-visitor-id-entry-prompt.webp)
+<img width="519" height="279" alt="when_Entry_switch_pressed" src="https://github.com/user-attachments/assets/9bea4f1b-61ba-463d-ad86-761b375660bd" />
 
-### 10.3 Administrator Mode Access
 
-The administrator requests access using the dedicated switch. The system responds by initiating the administrator authentication process.
-
-![Administrator Mode Access](images/03-admin-mode-access.webp)
-
-### 10.4 Administrator Password Authentication
+### 10.3 Administrator Password Authentication
 
 The administrator is required to enter the configured password using the keypad.
 
-![Administrator Password Authentication](images/04-admin-password-prompt.webp)
+<img width="500" height="253" alt="admin_password" src="https://github.com/user-attachments/assets/da033bc9-f19a-44d8-b8c7-a86ec00da720" />
+
+### 10.4 Administrator Mode Access
+
+The administrator requests access using the dedicated switch. The system responds by initiating the administrator authentication process.
+<img width="576" height="272" alt="amin_mode_granted" src="https://github.com/user-attachments/assets/ff966a1e-104e-4c4b-a52f-4ae93558c09a" />
 
 ### 10.5 RTC Date and Time Display
 
 The internal RTC of the LPC2148 maintains the current date and time, which are displayed on the LCD.
 
-![RTC Date and Time Display](images/05-rtc-date-time-display.webp)
+<img width="1577" height="978" alt="time_initialization" src="https://github.com/user-attachments/assets/0629e64f-019c-4494-8358-861de7cfae3a" />
 
 ### 10.6 RTC Configuration Menu
 
 After successful authentication, the administrator can select the date or time configuration option.
+<img width="507" height="275" alt="admin_mode_menu" src="https://github.com/user-attachments/assets/cf456c58-6c82-41ff-828d-1151f8db82d8" />
 
-![RTC Configuration Menu](images/06-admin-rtc-menu.webp)
 
 ### 10.7 Date Configuration
 
 The administrator can enter the required date through the keypad.
 
-![Date Configuration](images/07-date-configuration.webp)
+
 
 ### 10.8 Administrator Access Granted
 
