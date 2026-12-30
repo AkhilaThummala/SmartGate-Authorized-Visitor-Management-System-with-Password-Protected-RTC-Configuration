@@ -351,13 +351,13 @@ The administrator is required to enter the configured password using the keypad.
 
 <img width="500" height="253" alt="admin_password" src="https://github.com/user-attachments/assets/da033bc9-f19a-44d8-b8c7-a86ec00da720" />
 
-### 10.8 Administrator Access Granted
+### 10.4 Administrator Access Granted
 
 After successful password verification, the LCD displays the administrator access confirmation.
 
 <img width="500" height="253" alt="amin_mode_granted" src="https://github.com/user-attachments/assets/ff966a1e-104e-4c4b-a52f-4ae93558c09a" />
 
-### 10.4 RTC Date and Time Display
+### 10.5 RTC Date and Time Display
 
 The internal RTC of the LPC2148 maintains the current date and time, which are displayed on the LCD.
 
@@ -376,7 +376,7 @@ The administrator can enter the required date through the keypad.
 
 <img width="470" height="260" alt="date_set" src="https://github.com/user-attachments/assets/9e7fae06-019b-4df3-809c-738d1dbe9153" />
 
-### 10.11 Visitor Duration Display
+### 10.8 Visitor Duration Display
 
 The system calculates and displays the total time spent by the visitor inside the premises.
 
@@ -496,40 +496,32 @@ This project demonstrates practical implementation of the following embedded sys
 ## 19. Repository Structure
 
 ```text
+## 19. Repository Structure
+
+The repository contains the project documentation, hardware implementation photographs and Embedded C source code.
+
+```text
 SmartGate/
 │
 ├── README.md
 │
-├── docs/
-│   └── SmartGate-Project-Specification.pdf
-│
 ├── images/
-│   ├── 01-system-home-menu.webp
-│   ├── 02-visitor-id-entry-prompt.webp
-│   ├── 03-admin-mode-access.webp
-│   ├── 04-admin-password-prompt.webp
-│   ├── 05-rtc-date-time-display.webp
-│   ├── 06-admin-rtc-menu.webp
-│   ├── 07-date-configuration.webp
-│   ├── 08-admin-access-granted.webp
-│   ├── 09-visitor-entry-status.webp
-│   ├── 10-visitor-exit-confirmation.webp
-│   └── 11-visit-duration-display.webp
+│   ├── system-setup.jpg
+│   ├── visitor-id-entry.jpg
+│   ├── admin-password.jpg
+│   ├── admin-access-granted.jpg
+│   ├── rtc-display.jpg
+│   ├── rtc-configuration.jpg
+│   ├── date-configuration.jpg
+│   └── visitor-duration.jpg
 │
-└── source/
-    ├── main.c
-    ├── lcd.c
-    ├── lcd.h
-    ├── keypad.c
-    ├── keypad.h
-    ├── rtc.c
-    ├── rtc.h
-    ├── uart.c
-    ├── uart.h
-    ├── interrupt.c
-    ├── interrupt.h
-    └── [Other project files]
+├── source/
+│   └── [Embedded C source files]
+│
+└── docs/
+    └── [Project documentation]
 ```
+
 
 *Add only the source files that are actually part of your implementation.*
 
