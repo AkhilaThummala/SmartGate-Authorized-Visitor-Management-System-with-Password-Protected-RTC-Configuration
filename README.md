@@ -361,7 +361,7 @@ After successful password verification, the LCD displays the administrator acces
 
 The internal RTC of the LPC2148 maintains the current date and time, which are displayed on the LCD.
 
-<img width="1577" height="978" alt="time_initialization" src="https://github.com/user-attachments/assets/0629e64f-019c-4494-8358-861de7cfae3a" />
+<img width="600" height="372" alt="time_initialization" src="https://github.com/user-attachments/assets/0629e64f-019c-4494-8358-861de7cfae3a" />
 
 ### 10.6 RTC Configuration Menu
 
