@@ -147,13 +147,16 @@ The following modules are initialized:
 
 After initialization, the LCD displays the main menu with date, time and exit options.
 
+<img width="887" height="1280" alt="SG_home" src="https://github.com/user-attachments/assets/69d5e2bb-e8f2-4610-8ae3-c0c073d78ce4" />
+
 ### 7.2 Visitor ID Verification
 
 1. The visitor enters their ID using the keypad.
 2. The entered ID is confirmed using the `#` key.
 3. The controller compares the ID with the predefined visitor database.
 4. If the ID is valid, the system allows the visitor transaction.
-5. If the ID is invalid, access is rejected.
+5. 
+6. If the ID is invalid, access is rejected.
 
 ### 7.3 Visitor Entry Process
 
