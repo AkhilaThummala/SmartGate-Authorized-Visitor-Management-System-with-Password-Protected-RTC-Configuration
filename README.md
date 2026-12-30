@@ -541,23 +541,7 @@ The project integrates visitor identification, entry and exit management, RTC-ba
 
 By combining GPIO, keypad, LCD, UART and interrupt peripherals, the system provides an organized approach to visitor management while demonstrating important embedded C programming concepts.
 
-## 21. Author
 
+## Author
 **Thummala Akhila**
 
-Developed as an Embedded Systems project using the LPC2148 ARM7 microcontroller.
-
-**Technologies and Concepts:**
-
-- Embedded C
-- ARM7 LPC2148
-- GPIO Interfacing
-- RTC Programming
-- UART Communication
-- LCD Interfacing
-- Keypad Interfacing
-- External Interrupt Handling
-
-## 22. License
-
-This project is intended for educational and learning purposes. Add an appropriate open-source license if you want others to reuse, modify or distribute the source code.
