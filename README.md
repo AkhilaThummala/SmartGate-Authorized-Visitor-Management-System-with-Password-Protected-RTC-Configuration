@@ -351,12 +351,13 @@ The administrator is required to enter the configured password using the keypad.
 
 <img width="500" height="253" alt="admin_password" src="https://github.com/user-attachments/assets/da033bc9-f19a-44d8-b8c7-a86ec00da720" />
 
-### 10.4 Administrator Mode Access
+### 10.8 Administrator Access Granted
 
-The administrator requests access using the dedicated switch. The system responds by initiating the administrator authentication process.
+After successful password verification, the LCD displays the administrator access confirmation.
+
 <img width="576" height="272" alt="amin_mode_granted" src="https://github.com/user-attachments/assets/ff966a1e-104e-4c4b-a52f-4ae93558c09a" />
 
-### 10.5 RTC Date and Time Display
+### 10.4 RTC Date and Time Display
 
 The internal RTC of the LPC2148 maintains the current date and time, which are displayed on the LCD.
 
@@ -365,6 +366,7 @@ The internal RTC of the LPC2148 maintains the current date and time, which are d
 ### 10.6 RTC Configuration Menu
 
 After successful authentication, the administrator can select the date or time configuration option.
+
 <img width="507" height="275" alt="admin_mode_menu" src="https://github.com/user-attachments/assets/cf456c58-6c82-41ff-828d-1151f8db82d8" />
 
 
@@ -372,31 +374,13 @@ After successful authentication, the administrator can select the date or time c
 
 The administrator can enter the required date through the keypad.
 
-
-
-### 10.8 Administrator Access Granted
-
-After successful password verification, the LCD displays the administrator access confirmation.
-
-![Administrator Access Granted](images/08-admin-access-granted.webp)
-
-### 10.9 Visitor Entry Status
-
-The system displays the visitor identification and current visitor status after an entry transaction.
-
-![Visitor Entry Status](images/09-visitor-entry-status.webp)
-
-### 10.10 Visitor Exit Confirmation
-
-After a valid exit operation, the system confirms the visitor's exit.
-
-![Visitor Exit Confirmation](images/10-visitor-exit-confirmation.webp)
+<img width="470" height="260" alt="date_set" src="https://github.com/user-attachments/assets/9e7fae06-019b-4df3-809c-738d1dbe9153" />
 
 ### 10.11 Visitor Duration Display
 
 The system calculates and displays the total time spent by the visitor inside the premises.
 
-![Visitor Duration Display](images/11-visit-duration-display.webp)
+<img width="524" height="274" alt="visitor_duration_after_exit" src="https://github.com/user-attachments/assets/fd6b6c8b-363b-4f20-afea-6833e31b9d52" />
 
 ## 11. Interrupt Handling
 
