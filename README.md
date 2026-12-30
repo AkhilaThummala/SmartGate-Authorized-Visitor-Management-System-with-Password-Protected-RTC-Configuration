@@ -340,7 +340,7 @@ The project is implemented using an LPC2148 ARM7 development board. The board co
 
 ### 10.2 Visitor ID Entry
 
-The LCD prompts the visitor to enter their identification number before processing the entry or exit operation.
+The LCD prompts the visitor to enter their identification number. After pressing the Entry or Exit switch, the system prompts the visitor to enter their password for authentication before processing the operation
 
 <img width="519" height="279" alt="when_Entry_switch_pressed" src="https://github.com/user-attachments/assets/9bea4f1b-61ba-463d-ad86-761b375660bd" />
 
