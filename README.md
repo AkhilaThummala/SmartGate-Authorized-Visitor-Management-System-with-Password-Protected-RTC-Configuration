@@ -147,7 +147,8 @@ The following modules are initialized:
 
 After initialization, the LCD displays the main menu with date, time and exit options.
 
-<img width="887" height="1280" alt="SG_home" src="https://github.com/user-attachments/assets/69d5e2bb-e8f2-4610-8ae3-c0c073d78ce4" />
+<img width="612" height="324" alt="SG_home" src="https://github.com/user-attachments/assets/5039f707-a3bd-4be4-8c0a-793eaf86379b" />
+
 
 ### 7.2 Visitor ID Verification
 
