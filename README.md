@@ -149,11 +149,13 @@ After initialization, the LCD displays the project name, time, date and visitor 
 
 <table>
   <tr>
-    <td>
-      <img src="https://github.com/user-attachments/assets/5039f707-a3bd-4be4-8c0a-793eaf86379b" width="100%">
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/5039f707-a3bd-4be4-8c0a-793eaf86379b"
+           width="450" height="280" style="object-fit: contain;">
     </td>
-    <td>
-      <img src="https://github.com/user-attachments/assets/dc7f17a3-8e51-4a72-9eae-daf7f959eb91" width="100%">
+    <td align="center">
+      <img src="https://github.com/user-attachments/assets/dc7f17a3-8e51-4a72-9eae-daf7f959eb91"
+           width="450" height="280" style="object-fit: contain;">
     </td>
   </tr>
 </table>
