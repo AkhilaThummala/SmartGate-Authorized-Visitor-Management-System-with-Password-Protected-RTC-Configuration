@@ -167,20 +167,21 @@ After initialization, the LCD displays the project name, time, date and visitor 
 2. The entered ID is confirmed using the `#` key.
 3. The controller compares the ID with the predefined visitor database.
 4. If the ID is valid, the system allows the visitor transaction.
-5. 
+ 
 6. If the ID is invalid, access is rejected.
 
 ### 7.3 Visitor Entry Process
 
-1. Enter the visitor ID.
-2. Press the entry switch (SW1).
-3. The controller checks the visitor's authorization.
-4. The system checks whether the visitor is already inside.
-5. If the visitor is not inside, the entry is accepted.
-6. The current RTC timestamp is stored.
-7. The visitor status is updated to IN.
-8. The occupancy count is incremented.
-
+1. Press the entry switch (SW1).
+2. Enter the visitor ID.
+3. <img width="519" height="279" alt="when_Entry_switch_pressed" src="https://github.com/user-attachments/assets/621118c1-58b9-4ce2-ac57-59a0ab4f1b45" />
+4. The controller checks the visitor's authorization.
+5. The system checks whether the visitor is already inside.
+6. If the visitor is not inside, the entry is accepted.
+7. The current RTC timestamp is stored.
+8. The visitor status is updated to IN.
+10. The occupancy count is incremented.
+  
 ### 7.4 Visitor Exit Process
 
 1. Enter the visitor ID.
@@ -189,7 +190,9 @@ After initialization, the LCD displays the project name, time, date and visitor 
 4. If the visitor is inside, the exit is accepted.
 5. The current RTC timestamp is stored as the exit time.
 6. The visit duration is calculated.
+   <img width="524" height="274" alt="visitor_duration_after_exit" src="https://github.com/user-attachments/assets/3679468e-ff89-4ba7-96aa-d347cb7a25c5" />
 7. The visitor status is updated to OUT.
+   <img width="550" height="262" alt="after_exit_ok" src="https://github.com/user-attachments/assets/82f1b7e5-54b4-499a-a024-3f3ab71dca8c" />
 8. The occupancy count is decremented.
 
 ### 7.5 Administrator Mode
