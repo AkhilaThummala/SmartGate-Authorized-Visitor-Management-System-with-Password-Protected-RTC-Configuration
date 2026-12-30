@@ -1,274 +1,545 @@
-import os, shutil, zipfile, textwrap
+# SmartGate – Authorized Visitor Management System
 
-base = "/mnt/data"
-out = os.path.join(base, "smartgate-github-starter")
-img_dir = os.path.join(out, "images")
-docs_dir = os.path.join(out, "docs")
-os.makedirs(img_dir, exist_ok=True)
-os.makedirs(docs_dir, exist_ok=True)
+## 1. Project Overview
 
-image_map = {
-    "SG_home.webp": "01-system-home-menu.webp",
-    "when_Entry_switch_pressed.webp": "02-visitor-id-entry-prompt.webp",
-    "when Admin switch pressed.webp": "03-admin-mode-access.webp",
-    "admin_password.webp": "04-admin-password-prompt.webp",
-    "time_initialization.webp": "05-rtc-date-time-display.webp",
-    "admin_mode_menu.webp": "06-admin-rtc-menu.webp",
-    "after_date_set.webp": "07-date-configuration.webp",
-    "amin_mode_granted.webp": "08-admin-access-granted.webp",
-    "after_visitor_went_inside.webp": "09-visitor-entry-status.webp",
-    "after_exit_ok.webp": "10-visitor-exit-confirmation.webp",
-    "visitor_duration_after_exit.webp": "11-visit-duration-display.webp",
-}
-for src, dst in image_map.items():
-    shutil.copy2(os.path.join(base, src), os.path.join(img_dir, dst))
+SmartGate is an embedded-based Authorized Visitor Management System developed using the **LPC2148 ARM7 microcontroller**.
 
-pdf_src = os.path.join(base, "SmartGate - Authorized Visitor Management System with Password-Protected RTC Configuration (2).pdf")
-shutil.copy2(pdf_src, os.path.join(docs_dir, "SmartGate-Project-Specification.pdf"))
+The main objective of this project is to manage visitor entry and exit securely by validating visitor IDs and recording their entry and exit times.
 
-readme = r"""# SmartGate – Authorized Visitor Management System
+The system allows authorized visitors to enter and exit using a keypad-based identification mechanism. It uses the internal Real-Time Clock (RTC) of the LPC2148 to maintain accurate date and time information.
 
-An embedded visitor entry and exit management system developed using the **LPC2148 ARM7 microcontroller**. SmartGate validates predefined visitor IDs, records entry and exit events, calculates visit duration, maintains the current occupancy count, and provides password-protected administrator access for configuring the Real-Time Clock (RTC).
+An administrator can access the system through password authentication and configure the RTC settings.
 
-The system uses a 4×4 keypad and a 16×2 LCD for local interaction. UART0 can transmit timestamped event logs to a PC terminal.
+The system also calculates individual visitor duration and maintains the current visitor occupancy count.
 
-> **Project status:** Hardware demonstration photographs are included in this repository. Add the tested Keil µVision project and source files to the repository before describing the project as a fully reproducible software build.
+## 2. Objectives
 
-## Features
+- To develop a secure visitor entry and exit management system.
+- To identify visitors using unique visitor IDs.
+- To prevent unauthorized visitor access.
+- To record visitor entry and exit timestamps.
+- To calculate the total duration of each visitor's stay.
+- To maintain the number of visitors currently inside.
+- To provide password-protected administrator access.
+- To configure date and time using the RTC.
+- To display system information through an LCD.
+- To implement interrupt-based administrator access.
 
-- Validates visitor IDs against a predefined list stored in Flash program memory.
-- Registers visitor entry and exit using GPIO switches.
-- Prevents duplicate entry and rejects exit attempts for visitors who are not currently inside.
-- Maintains the number of visitors currently inside.
-- Uses the LPC2148 internal RTC to timestamp visitor transactions.
-- Calculates and displays visit duration after exit.
-- Provides administrator access through an external interrupt (EINT1).
-- Protects RTC date and time configuration with a keypad-entered administrator password.
-- Displays prompts, results, and errors on a 16×2 LCD.
-- Sends timestamped event information through UART0 to a PC serial terminal.
+## 3. Features
 
-## Hardware Used
+### 3.1 Visitor Identification
+
+- Visitors enter their unique ID using a 4×4 matrix keypad.
+- The entered ID is compared with predefined authorized visitor IDs stored in Flash memory.
+- Unauthorized visitor IDs are rejected.
+
+### 3.2 Visitor Entry Management
+
+- The visitor enters their ID and activates the entry switch.
+- The system checks whether the visitor is already inside.
+- If authorized and not already inside, entry is accepted.
+- The current RTC timestamp is stored as the entry time.
+- The visitor occupancy count is incremented.
+
+### 3.3 Visitor Exit Management
+
+- Visitors enter their ID before exiting.
+- The system checks whether the visitor has previously entered.
+- If the visitor is inside, the exit is accepted.
+- The exit timestamp is recorded.
+- The visitor's total duration is calculated.
+- The occupancy count is decremented.
+
+### 3.4 Administrator Authentication
+
+- Administrator mode is requested using an external interrupt switch.
+- The system prompts the administrator to enter a password.
+- Only authenticated administrators can access configuration options.
+- Unauthorized password attempts are rejected.
+- Administrator access is temporarily locked after repeated failed attempts.
+
+### 3.5 RTC Configuration
+
+- Displays the current date and time.
+- Allows the administrator to configure the date.
+- Allows the administrator to configure the time.
+- Updates the LPC2148 internal RTC.
+- Validates the entered date and time before updating.
+
+### 3.6 Visitor Duration Calculation
+
+- Records the visitor's entry timestamp.
+- Records the visitor's exit timestamp.
+- Calculates the difference between entry and exit times.
+- Displays the total visitor duration.
+
+### 3.7 UART Communication
+
+- Uses UART0 for serial communication.
+- Sends visitor transaction information to a PC terminal.
+- Uses MAX232 for RS232-level voltage conversion.
+- Supports timestamped event logging.
+
+## 4. Hardware Components
 
 | Component | Purpose |
 |---|---|
-| LPC2148 ARM7 development board | Main controller |
-| 16×2 LCD | Prompts, menus, date/time and visitor status |
-| 4×4 matrix keypad | Visitor ID, administrator password and RTC input |
-| SW1 | Visitor entry |
-| SW2 | Visitor exit |
-| SW3 / EINT1 | Administrator-mode request |
-| 32.768 kHz RTC crystal | RTC time base |
-| UART0 and MAX232 | Serial communication with a PC |
-| Regulated power supply | Board power |
+| LPC2148 ARM7 | Main microcontroller |
+| 16×2 LCD | Displays visitor information |
+| 4×4 Matrix Keypad | Visitor ID and password input |
+| Entry Switch (SW1) | Visitor entry operation |
+| Exit Switch (SW2) | Visitor exit operation |
+| Admin Switch (SW3) | Administrator access |
+| RTC | Date and time management |
+| 32.768 kHz Crystal | RTC clock source |
+| MAX232 | UART to RS232 conversion |
+| USB Power Supply | Provides board power |
+| LED Indicators | Visual hardware indication |
 
-## Pin Configuration
+## 5. Software Requirements
 
-| Interface | LPC2148 pin | Function |
+- Programming Language: Embedded C
+- Microcontroller: LPC2148
+- Controller Architecture: ARM7
+- IDE: Keil µVision
+- Compiler: ARM Compiler
+- Communication Protocol: UART
+- Display Interface: 8-bit LCD interface
+- Input Interface: GPIO and 4×4 Matrix Keypad
+- Interrupt: External Interrupt EINT1
+
+## 6. System Architecture
+
+The LPC2148 microcontroller acts as the central processing unit and controls all the connected peripherals.
+
+The keypad is used to enter visitor IDs and administrator passwords. The entry and exit switches initiate visitor transactions.
+
+The RTC provides date and time information, while the LCD displays system prompts and transaction results.
+
+UART communication is used to transmit visitor information to an external PC terminal.
+
+**Main system modules:**
+
+1. LPC2148 Microcontroller
+2. Keypad Interface
+3. LCD Interface
+4. GPIO Interface
+5. RTC Module
+6. External Interrupt Module
+7. UART Communication Module
+8. Visitor Database Management
+
+## 7. Working Principle
+
+### 7.1 System Initialization
+
+When the system is powered ON, the LPC2148 initializes the required peripherals.
+
+The following modules are initialized:
+
+- GPIO
+- LCD
+- Keypad
+- RTC
+- UART0
+- External Interrupt
+- Timer
+
+After initialization, the LCD displays the main menu with date, time and exit options.
+
+### 7.2 Visitor ID Verification
+
+1. The visitor enters their ID using the keypad.
+2. The entered ID is confirmed using the `#` key.
+3. The controller compares the ID with the predefined visitor database.
+4. If the ID is valid, the system allows the visitor transaction.
+5. If the ID is invalid, access is rejected.
+
+### 7.3 Visitor Entry Process
+
+1. Enter the visitor ID.
+2. Press the entry switch (SW1).
+3. The controller checks the visitor's authorization.
+4. The system checks whether the visitor is already inside.
+5. If the visitor is not inside, the entry is accepted.
+6. The current RTC timestamp is stored.
+7. The visitor status is updated to IN.
+8. The occupancy count is incremented.
+
+### 7.4 Visitor Exit Process
+
+1. Enter the visitor ID.
+2. Press the exit switch (SW2).
+3. The controller verifies the visitor's current status.
+4. If the visitor is inside, the exit is accepted.
+5. The current RTC timestamp is stored as the exit time.
+6. The visit duration is calculated.
+7. The visitor status is updated to OUT.
+8. The occupancy count is decremented.
+
+### 7.5 Administrator Mode
+
+1. The administrator presses the admin switch.
+2. An external interrupt (EINT1) is generated.
+3. The LCD displays the administrator password prompt.
+4. The administrator enters the password using the keypad.
+5. The controller verifies the password.
+6. If authentication is successful, administrator mode is enabled.
+7. The administrator can access RTC configuration options.
+
+### 7.6 Date and Time Configuration
+
+After successful administrator authentication:
+
+- Select option 1 to configure the date.
+- Select option 2 to configure the time.
+- Enter the required values using the keypad.
+- Confirm the entered values.
+- The RTC is updated with the new date or time.
+
+RTC configuration is restricted when visitors are inside to avoid affecting visit-duration calculations.
+
+## 8. Hardware Connections
+
+The SmartGate system is implemented using the LPC2148 ARM7 development board. Various peripherals are interfaced with the microcontroller to perform visitor identification, entry and exit operations, administrator authentication and date/time management.
+
+### 8.1 LPC2148 Pin Connections
+
+| Peripheral | LPC2148 Pin | Function |
 |---|---|---|
-| Entry switch (SW1) | P0.18 | GPIO input |
-| Exit switch (SW2) | P0.19 | GPIO input |
-| Admin switch (SW3) | P0.3 / EINT1 | Falling-edge interrupt |
-| Keypad rows | P1.16–P1.19 | GPIO outputs |
-| Keypad columns | P1.20–P1.23 | GPIO inputs |
-| UART0 TX | P0.0 | Serial transmit |
-| UART0 RX | P0.1 | Serial receive |
-| LCD data D0–D7 | P0.8–P0.15 | 8-bit LCD data |
-| LCD RS | P0.16 | LCD register select |
-| LCD EN | P0.17 | LCD enable |
-| LCD RW | GND | Write-only LCD operation |
-| RTC | Internal LPC2148 RTC | Date and time |
+| UART0 TX | P0.0 | Serial data transmission |
+| UART0 RX | P0.1 | Serial data reception |
+| Admin Interrupt | P0.3 / EINT1 | Administrator mode request |
+| LCD Data Lines | P0.8–P0.15 | LCD data communication |
+| LCD RS | P0.16 | Register Select |
+| LCD EN | P0.17 | Enable signal |
+| Entry Switch (SW1) | P0.18 | Visitor entry operation |
+| Exit Switch (SW2) | P0.19 | Visitor exit operation |
+| Keypad Rows | P1.16–P1.19 | Keypad row scanning |
+| Keypad Columns | P1.20–P1.23 | Keypad column detection |
 
-Check the actual trainer-board wiring and the source-code pin definitions before using this table as a wiring guide.
+*Note: Verify these pin assignments against the final source code and actual trainer-board wiring before using this table as a circuit specification.*
 
-## How It Works
+### 8.2 LCD Interfacing
 
-### 1. System initialization
-The controller initializes the LCD, GPIO, keypad, RTC, timers, EINT1/VIC and UART0. The LCD displays the current date/time and visitor occupancy.
+The 16×2 LCD is used to display system messages, visitor information, administrator authentication prompts and RTC date/time information.
 
-### 2. Visitor identification
-The visitor enters a four-digit ID using the 4×4 keypad and confirms it with `#`. The controller checks the ID against the predefined Flash database. Unknown IDs are rejected.
+The LCD is interfaced with the LPC2148 using GPIO pins.
 
-### 3. Visitor entry
-After a valid ID is entered, the entry switch (SW1) is pressed. If the visitor is not already inside, the system records the RTC entry timestamp, marks the visitor as inside and increments the occupancy count.
+**LCD connections:**
 
-### 4. Visitor exit
-The visitor enters the ID and presses the exit switch (SW2). If that visitor is currently inside, the controller records the exit timestamp, calculates the visit duration and decrements occupancy. An invalid exit is rejected.
+- Data pins are connected to the configured GPIO data lines.
+- RS is used to select command or data mode.
+- EN is used to enable LCD operations.
+- RW is connected to GND for write-only operation.
 
-### 5. Administrator authentication and RTC configuration
-The administrator switch (SW3) requests administrator mode through EINT1. The LCD prompts for a password. After successful authentication, the administrator can select date or time configuration and enter the new value using the keypad.
+### 8.3 4×4 Matrix Keypad Interfacing
 
-RTC changes should be validated before being applied. The project specification restricts RTC editing to periods when occupancy is zero, so that visit-duration calculations are not affected.
+The 4×4 matrix keypad is used for:
 
-## Keypad Controls
+- Entering visitor IDs.
+- Entering administrator passwords.
+- Selecting menu options.
+- Configuring RTC date and time.
 
-| Key | Action |
+The keypad uses four row lines and four column lines connected to the LPC2148 GPIO pins.
+
+### 8.4 Entry and Exit Switches
+
+Push-button switches are used to initiate visitor entry and exit operations.
+
+- Entry switch (SW1): Initiates visitor entry.
+- Exit switch (SW2): Initiates visitor exit.
+- Admin switch (SW3): Generates an external interrupt to request administrator mode.
+
+### 8.5 UART and MAX232 Interfacing
+
+UART0 provides serial communication between the LPC2148 and a computer.
+
+The MAX232 IC converts the UART logic-level signals into RS232 voltage levels, allowing communication through the serial port.
+
+### 8.6 RTC Interfacing
+
+The internal Real-Time Clock of the LPC2148 is used to maintain the current date and time.
+
+A 32.768 kHz crystal provides the RTC clock reference.
+
+The RTC is used for recording visitor entry timestamps, exit timestamps and calculating visitor duration.
+
+### 8.7 Hardware Implementation
+
+The complete project is assembled on an LPC2148 ARM7 development board.
+
+The development board provides the necessary interfaces for:
+
+- LCD display.
+- 4×4 matrix keypad.
+- Push-button switches.
+- LED indicators.
+- UART communication.
+- Microcontroller GPIO connections.
+
+## 9. LCD Display Operations
+
+The 16×2 LCD is used to display the following information:
+
+- Initial system menu.
+- Visitor ID entry prompt.
+- Administrator password prompt.
+- Administrator access granted message.
+- RTC date and time.
+- Date and time configuration menu.
+- Visitor entry confirmation.
+- Visitor exit confirmation.
+- Visitor duration.
+- Current visitor occupancy.
+
+## 10. Hardware Implementation and Demonstration
+
+This section contains the actual hardware implementation and LCD output photographs of the SmartGate system.
+
+### 10.1 LPC2148 Development Board Setup
+
+The project is implemented using an LPC2148 ARM7 development board. The board contains GPIO switches, LEDs, a keypad interface, an LCD interface and serial communication support.
+
+![LPC2148 Development Board Setup](images/01-system-home-menu.webp)
+
+### 10.2 Visitor ID Entry
+
+The LCD prompts the visitor to enter their identification number before processing the entry or exit operation.
+
+![Visitor ID Entry](images/02-visitor-id-entry-prompt.webp)
+
+### 10.3 Administrator Mode Access
+
+The administrator requests access using the dedicated switch. The system responds by initiating the administrator authentication process.
+
+![Administrator Mode Access](images/03-admin-mode-access.webp)
+
+### 10.4 Administrator Password Authentication
+
+The administrator is required to enter the configured password using the keypad.
+
+![Administrator Password Authentication](images/04-admin-password-prompt.webp)
+
+### 10.5 RTC Date and Time Display
+
+The internal RTC of the LPC2148 maintains the current date and time, which are displayed on the LCD.
+
+![RTC Date and Time Display](images/05-rtc-date-time-display.webp)
+
+### 10.6 RTC Configuration Menu
+
+After successful authentication, the administrator can select the date or time configuration option.
+
+![RTC Configuration Menu](images/06-admin-rtc-menu.webp)
+
+### 10.7 Date Configuration
+
+The administrator can enter the required date through the keypad.
+
+![Date Configuration](images/07-date-configuration.webp)
+
+### 10.8 Administrator Access Granted
+
+After successful password verification, the LCD displays the administrator access confirmation.
+
+![Administrator Access Granted](images/08-admin-access-granted.webp)
+
+### 10.9 Visitor Entry Status
+
+The system displays the visitor identification and current visitor status after an entry transaction.
+
+![Visitor Entry Status](images/09-visitor-entry-status.webp)
+
+### 10.10 Visitor Exit Confirmation
+
+After a valid exit operation, the system confirms the visitor's exit.
+
+![Visitor Exit Confirmation](images/10-visitor-exit-confirmation.webp)
+
+### 10.11 Visitor Duration Display
+
+The system calculates and displays the total time spent by the visitor inside the premises.
+
+![Visitor Duration Display](images/11-visit-duration-display.webp)
+
+## 11. Interrupt Handling
+
+The project uses the LPC2148 External Interrupt (EINT1) to request administrator mode.
+
+When the administrator switch is activated:
+
+1. EINT1 generates an external interrupt.
+2. The interrupt is handled through the VIC (Vectored Interrupt Controller).
+3. The interrupt service routine sets an administrator request flag.
+4. The interrupt flag is cleared.
+5. The main program detects the request.
+6. The administrator authentication process begins.
+
+The interrupt service routine should remain short. LCD operations and keypad processing should be performed in the main program.
+
+## 12. UART Communication
+
+UART0 is used for serial communication between the LPC2148 and an external computer.
+
+The MAX232 IC converts the voltage levels between the microcontroller UART and RS232 interface.
+
+**UART Configuration:**
+
+| Parameter | Configuration |
 |---|---|
-| `0–9` | Enter visitor ID, password, date or time |
-| `#` | Confirm input |
-| `*` | Clear or cancel input |
-| `1` / `2` in admin menu | Select date / time |
-| `D` | Exit administrator mode |
+| Baud Rate | 9600 |
+| Data Bits | 8 |
+| Parity | None |
+| Stop Bits | 1 |
+| Mode | Asynchronous |
+| Interface | UART0 |
 
-## Communication and Development Details
+UART communication can be used to monitor visitor transactions and transmit timestamp information.
 
-- Controller: LPC2148 (ARM7)
-- Development environment: Keil µVision
-- Language: Embedded C (register-level programming)
-- CCLK: 60 MHz
-- PCLK: 15 MHz
-- UART0: 9600 baud, 8 data bits, no parity, 1 stop bit (8N1)
-- Interrupt: EINT1, falling-edge triggered
+## 13. Testing and Validation
 
-Keep the EINT1 interrupt service routine short: set a request flag, clear the interrupt and acknowledge the VIC. Handle LCD, keypad, RTC and UART operations in the main program loop.
+The following test cases can be used to validate the system.
 
-## Hardware Demonstration
+| Test Case | Expected Result |
+|---|---|
+| Enter valid visitor ID | ID accepted |
+| Enter invalid visitor ID | Access rejected |
+| Valid visitor entry | Entry recorded |
+| Duplicate visitor entry | Entry rejected |
+| Valid visitor exit | Exit recorded |
+| Exit without entry | Exit rejected |
+| Press administrator switch | Password prompt displayed |
+| Enter incorrect password | Access denied |
+| Enter correct password | Admin mode enabled |
+| Update RTC date | Date updated |
+| Update RTC time | Time updated |
+| Configure RTC while visitors are inside | Configuration rejected |
 
-The following photographs show the SmartGate trainer-board setup and example LCD states captured during the demonstration.
+## 14. Advantages
 
-### System board and initial menu
+- Provides organized visitor management.
+- Reduces manual visitor record maintenance.
+- Prevents duplicate entry transactions.
+- Maintains visitor entry and exit timestamps.
+- Calculates visitor stay duration automatically.
+- Provides password-protected administrator access.
+- Uses an embedded RTC for time management.
+- Demonstrates GPIO, UART and interrupt programming.
 
-The LPC2148 development board is connected to the LCD, keypad and GPIO controls. The initial LCD menu provides date, time and exit options.
+## 15. Limitations
 
-![SmartGate board and home menu](images/01-system-home-menu.webp)
+- Visitor information is predefined in the microcontroller firmware.
+- Adding new visitors requires updating the stored database.
+- RAM-based visitor records may be lost after a power reset.
+- The basic implementation does not provide cloud connectivity.
+- Hardcoded passwords are not suitable for production security.
+- The system does not independently verify the physical identity of a visitor.
 
-### Visitor ID input
+## 16. Future Enhancements
 
-The LCD prompts the user to enter a visitor ID before an entry or exit transaction is processed.
+- Integration of RFID-based visitor identification.
+- External EEPROM for permanent visitor records.
+- Wi-Fi connectivity for remote monitoring.
+- Cloud-based visitor management dashboard.
+- SMS or email notifications for visitor entry.
+- Advanced administrator authentication.
+- Automatic visitor reports and analytics.
+- Integration with a centralized security management system.
 
-![Visitor ID entry prompt](images/02-visitor-id-entry-prompt.webp)
+## 17. Applications
 
-### Administrator access
+- Office buildings.
+- Educational institutions.
+- Corporate organizations.
+- Industrial facilities.
+- Laboratories.
+- Residential communities.
+- Restricted-access premises.
 
-The administrator switch requests the protected administrator mode. The LCD shows the access/password flow.
+## 18. Skills and Concepts Implemented
 
-![Administrator mode access](images/03-admin-mode-access.webp)
+This project demonstrates practical implementation of the following embedded systems concepts:
 
-![Administrator password prompt](images/04-admin-password-prompt.webp)
+- ARM7 LPC2148 microcontroller programming.
+- Embedded C programming.
+- GPIO configuration and interfacing.
+- Matrix keypad interfacing.
+- LCD interfacing.
+- RTC programming.
+- UART serial communication.
+- External interrupt handling.
+- Vectored Interrupt Controller (VIC).
+- Timer programming.
+- Password-based authentication.
+- Embedded system debugging.
 
-### RTC display and configuration
-
-The LCD displays the RTC date and time. The administrator menu provides options to configure the date and time.
-
-![RTC date and time display](images/05-rtc-date-time-display.webp)
-
-![Administrator RTC menu](images/06-admin-rtc-menu.webp)
-
-![Date configuration screen](images/07-date-configuration.webp)
-
-![Administrator access granted](images/08-admin-access-granted.webp)
-
-### Visitor entry and exit results
-
-These photographs show example visitor status and exit feedback on the LCD, including the visit-duration display.
-
-![Visitor entry status](images/09-visitor-entry-status.webp)
-
-![Visitor exit confirmation](images/10-visitor-exit-confirmation.webp)
-
-![Visit duration display](images/11-visit-duration-display.webp)
-
-## Suggested Software Structure
-
-Organize the Keil project into reusable modules:
+## 19. Repository Structure
 
 ```text
 SmartGate/
+│
 ├── README.md
+│
 ├── docs/
 │   └── SmartGate-Project-Specification.pdf
+│
 ├── images/
 │   ├── 01-system-home-menu.webp
 │   ├── 02-visitor-id-entry-prompt.webp
-│   └── ...
+│   ├── 03-admin-mode-access.webp
+│   ├── 04-admin-password-prompt.webp
+│   ├── 05-rtc-date-time-display.webp
+│   ├── 06-admin-rtc-menu.webp
+│   ├── 07-date-configuration.webp
+│   ├── 08-admin-access-granted.webp
+│   ├── 09-visitor-entry-status.webp
+│   ├── 10-visitor-exit-confirmation.webp
+│   └── 11-visit-duration-display.webp
+│
 └── source/
     ├── main.c
     ├── lcd.c
     ├── lcd.h
-    ├── gpio.c
-    ├── gpio.h
     ├── keypad.c
     ├── keypad.h
     ├── rtc.c
     ├── rtc.h
-    ├── timer.c
-    ├── timer.h
-    ├── interrupt.c
-    ├── interrupt.h
     ├── uart.c
     ├── uart.h
-    ├── database.c
-    ├── database.h
-    ├── visitor.c
-    ├── visitor.h
-    ├── menu.c
-    └── menu.h
+    ├── interrupt.c
+    ├── interrupt.h
+    └── [Other project files]
 ```
 
-This is a suggested organization based on the project specification. Include only files that actually exist in your implementation.
+*Add only the source files that are actually part of your implementation.*
 
-## Validation Checklist
+## 20. Conclusion
 
-| Test | Expected behaviour |
-|---|---|
-| Authorized visitor ID | Accepted |
-| Unknown visitor ID | Rejected |
-| Valid ID followed by SW1 | Entry recorded |
-| Duplicate entry | Rejected |
-| Visitor inside followed by SW2 | Exit and duration recorded |
-| Visitor not inside followed by SW2 | Rejected |
-| Administrator switch | Password prompt displayed |
-| Incorrect administrator password | Access denied |
-| Repeated failed passwords | Temporary lockout |
-| Correct administrator password | RTC menu enabled |
-| Invalid date/time | Rejected without changing RTC |
-| RTC edit while visitors are inside | Rejected |
-| Valid RTC edit | New date/time applied and logged |
+The SmartGate Authorized Visitor Management System demonstrates the practical application of ARM7-based embedded system development using the LPC2148 microcontroller.
 
-## Limitations
+The project integrates visitor identification, entry and exit management, RTC-based timestamp recording, visitor duration calculation and password-protected administrator access.
 
-- Visitor IDs are fixed in Flash and require firmware changes to add or remove IDs.
-- The demonstration administrator password is stored in firmware; this is not suitable for production security.
-- Visitor transaction records held in RAM are lost after reset.
-- Historical logs need to be captured by a connected PC.
-- An accepted visitor ID does not independently verify a person's identity.
-- The basic version does not provide remote administration.
+By combining GPIO, keypad, LCD, UART and interrupt peripherals, the system provides an organized approach to visitor management while demonstrating important embedded C programming concepts.
 
-## Future Improvements
+## 21. Author
 
-- Add external EEPROM for persistent visitor records and transaction history.
-- Support administrator-managed visitor registration and password changes.
-- Add Wi-Fi connectivity for authenticated cloud synchronization.
-- Build a dashboard for live occupancy and visitor reports.
-- Add RFID or individual credentials for stronger identity verification.
-- Add authenticated network time synchronization.
+**Thummala Akhila**
 
-## Repository Contents
+Developed as an Embedded Systems project using the LPC2148 ARM7 microcontroller.
 
-- `README.md` – project overview, hardware details, working principle and demonstration photographs.
-- `images/` – LCD and hardware demonstration photographs.
-- `docs/` – project specification PDF.
-- `source/` – add the actual Keil µVision project and Embedded C source files here.
+**Technologies and Concepts:**
 
-## Safety and Security Note
+- Embedded C
+- ARM7 LPC2148
+- GPIO Interfacing
+- RTC Programming
+- UART Communication
+- LCD Interfacing
+- Keypad Interfacing
+- External Interrupt Handling
 
-The example credentials in the project specification are for laboratory demonstration only. Do not use hardcoded demonstration credentials or the basic RAM-only record design in a real access-control deployment.
+## 22. License
 
-## License
-
-Add a license if you want others to reuse, modify or distribute this project. Until a license is added, do not assume that the repository grants reuse rights.
-"""
-with open(os.path.join(out, "README.md"), "w", encoding="utf-8") as f:
-    f.write(readme)
-
-zip_path = os.path.join(base, "SmartGate-GitHub-Starter.zip")
-with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as z:
-    for root, dirs, files in os.walk(out):
-        for name in files:
-            full = os.path.join(root, name)
-            arc = os.path.relpath(full, out)
-            z.write(full, arc)
-
-readme_path = os.path.join(out, "README.md")
-print("Created:", readme_path)
-print("Created:", zip_path)
-print("Images:", len(image_map))
+This project is intended for educational and learning purposes. Add an appropriate open-source license if you want others to reuse, modify or distribute the source code.
