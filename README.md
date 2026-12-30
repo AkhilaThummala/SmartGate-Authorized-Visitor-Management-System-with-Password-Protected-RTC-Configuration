@@ -355,7 +355,7 @@ The administrator is required to enter the configured password using the keypad.
 
 After successful password verification, the LCD displays the administrator access confirmation.
 
-<img width="576" height="272" alt="amin_mode_granted" src="https://github.com/user-attachments/assets/ff966a1e-104e-4c4b-a52f-4ae93558c09a" />
+<img width="500" height="253" alt="amin_mode_granted" src="https://github.com/user-attachments/assets/ff966a1e-104e-4c4b-a52f-4ae93558c09a" />
 
 ### 10.4 RTC Date and Time Display
 
