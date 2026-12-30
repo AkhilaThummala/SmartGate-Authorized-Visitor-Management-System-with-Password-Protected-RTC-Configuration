@@ -145,9 +145,18 @@ The following modules are initialized:
 - External Interrupt
 - Timer
 
-After initialization, the LCD displays the main menu with date, time and exit options.
+After initialization, the LCD displays the project name, time, date and visitor count
 
-<img width="612" height="324" alt="SG_home" src="https://github.com/user-attachments/assets/5039f707-a3bd-4be4-8c0a-793eaf86379b" />
+<table>
+  <tr>
+    <td>
+      <img src="https://github.com/user-attachments/assets/5039f707-a3bd-4be4-8c0a-793eaf86379b" width="100%">
+    </td>
+    <td>
+      <img src="https://github.com/user-attachments/assets/dc7f17a3-8e51-4a72-9eae-daf7f959eb91" width="100%">
+    </td>
+  </tr>
+</table>
 
 
 ### 7.2 Visitor ID Verification
