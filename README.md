@@ -495,7 +495,7 @@ This project demonstrates practical implementation of the following embedded sys
 
 ## 19. Repository Structure
 
-The repository contains the project documentation, hardware implementation photographs and Embedded C source and header files.
+The repository contains the project documentation, hardware implementation photographs, and Embedded C source and header files.
 
 ```text
 SmartGate/
@@ -558,27 +558,24 @@ SmartGate/
 | File | Description |
 |---|---|
 | `main.c` | Main program execution and peripheral initialization |
-| `database.c/.h` | Validates visitor IDs against the authorized database |
+| `database.c/.h` | Visitor ID validation |
 | `declarations.h` | Common function declarations |
 | `defines.h` | General system definitions |
 | `types.h` | Custom data type definitions |
 | `delay.c/.h` | Software delay functions |
 | `gpio.c/.h` | GPIO configuration and switch interfacing |
-| `interrupt.c` | EINT1 external interrupt initialization and handling |
-| `interrupt_p.h` | External interrupt function declarations |
-| `keypad.c/.h` | 4×4 matrix keypad scanning and input handling |
+| `interrupt.c` | EINT1 external interrupt handling |
+| `interrupt_p.h` | External interrupt declarations |
+| `keypad.c/.h` | 4×4 matrix keypad interfacing |
 | `lcd.c/.h` | LCD initialization and display operations |
-| `lcd_defines.h` | LCD commands and configuration definitions |
+| `lcd_defines.h` | LCD commands and configuration |
 | `menu.c/.h` | Administrator authentication and RTC configuration menu |
 | `rtc.c/.h` | RTC initialization, date and time operations |
 | `timer.c/.h` | Timer initialization and timing operations |
-| `uart.c/.h` | UART0 communication and visitor event logging |
+| `uart.c/.h` | UART0 serial communication |
 | `visitor.c/.h` | Visitor entry, exit, occupancy and duration management |
 
 *The source files are organized according to their respective hardware interfaces and system functionalities.*
-
-
-*Add only the source files that are actually part of your implementation.*
 
 ## 20. Conclusion
 
