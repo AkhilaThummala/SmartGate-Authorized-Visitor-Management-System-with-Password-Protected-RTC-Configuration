@@ -2,15 +2,15 @@
 
 ## 1. Project Overview
 
-SmartGate is an embedded-based Authorized Visitor Management System developed using the **LPC2148 ARM7 microcontroller**.
+SmartGate is an embedded-based Authorized Visitor Management System developed using the **LPC2148 ARM7 microcontroller** and Embedded C.
 
-The main objective of this project is to manage visitor entry and exit securely by validating visitor IDs and recording their entry and exit times.
+The project aims to provide a secure and organized approach to visitor management by validating visitor IDs and recording entry and exit timestamps using the LPC2148 internal Real-Time Clock (RTC).
 
-The system allows authorized visitors to enter and exit using a keypad-based identification mechanism. It uses the internal Real-Time Clock (RTC) of the LPC2148 to maintain accurate date and time information.
+The system integrates various hardware peripherals, including a 4×4 matrix keypad, 16×2 LCD, GPIO switches and UART communication interface.
 
-An administrator can access the system through password authentication and configure the RTC settings.
+An administrator can access protected system configuration options through password authentication using the external interrupt (EINT1).
 
-The system also calculates individual visitor duration and maintains the current visitor occupancy count.
+The project demonstrates the practical implementation of embedded systems concepts, including GPIO interfacing, keypad scanning, LCD interfacing, RTC programming, UART communication and interrupt handling.
 
 ## 2. Objectives
 
