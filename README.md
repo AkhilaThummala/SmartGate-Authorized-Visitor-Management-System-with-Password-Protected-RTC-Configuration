@@ -14,16 +14,17 @@ The project demonstrates the practical implementation of embedded systems concep
 
 ## 2. Objectives
 
-- To develop a secure visitor entry and exit management system.
-- To identify visitors using unique visitor IDs.
+- To develop a secure and reliable visitor entry and exit management system.
+- To identify visitors using unique identification numbers.
 - To prevent unauthorized visitor access.
-- To record visitor entry and exit timestamps.
+- To record visitor entry and exit timestamps using the RTC.
 - To calculate the total duration of each visitor's stay.
-- To maintain the number of visitors currently inside.
-- To provide password-protected administrator access.
-- To configure date and time using the RTC.
-- To display system information through an LCD.
-- To implement interrupt-based administrator access.
+- To maintain the current visitor occupancy count.
+- To implement password-protected administrator authentication.
+- To provide administrator-controlled RTC date and time configuration.
+- To display visitor information and system status through an LCD.
+- To implement interrupt-based administrator access using EINT1.
+- To enable serial communication for visitor transaction logging using UART0.
 
 ## 3. Features
 
