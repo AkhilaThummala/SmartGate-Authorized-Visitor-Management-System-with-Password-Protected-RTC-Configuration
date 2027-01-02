@@ -495,10 +495,7 @@ This project demonstrates practical implementation of the following embedded sys
 
 ## 19. Repository Structure
 
-```text
-## 19. Repository Structure
-
-The repository contains the project documentation, hardware implementation photographs and Embedded C source code.
+The repository contains the project documentation, hardware implementation photographs and Embedded C source and header files.
 
 ```text
 SmartGate/
@@ -515,12 +512,70 @@ SmartGate/
 │   ├── date-configuration.jpg
 │   └── visitor-duration.jpg
 │
-├── source/
-│   └── 
+├── main.c
 │
-└── docs/
-    └──
+├── database.c
+├── database.h
+│
+├── declarations.h
+├── defines.h
+├── types.h
+│
+├── delay.c
+├── delay.h
+│
+├── gpio.c
+├── gpio.h
+│
+├── interrupt.c
+├── interrupt_p.h
+│
+├── keypad.c
+├── keypad.h
+│
+├── lcd.c
+├── lcd.h
+├── lcd_defines.h
+│
+├── menu.c
+├── menu.h
+│
+├── rtc.c
+├── rtc.h
+│
+├── timer.c
+├── timer.h
+│
+├── uart.c
+├── uart.h
+│
+├── visitor.c
+└── visitor.h
 ```
+
+### Source Code Description
+
+| File | Description |
+|---|---|
+| `main.c` | Main program execution and peripheral initialization |
+| `database.c/.h` | Validates visitor IDs against the authorized database |
+| `declarations.h` | Common function declarations |
+| `defines.h` | General system definitions |
+| `types.h` | Custom data type definitions |
+| `delay.c/.h` | Software delay functions |
+| `gpio.c/.h` | GPIO configuration and switch interfacing |
+| `interrupt.c` | EINT1 external interrupt initialization and handling |
+| `interrupt_p.h` | External interrupt function declarations |
+| `keypad.c/.h` | 4×4 matrix keypad scanning and input handling |
+| `lcd.c/.h` | LCD initialization and display operations |
+| `lcd_defines.h` | LCD commands and configuration definitions |
+| `menu.c/.h` | Administrator authentication and RTC configuration menu |
+| `rtc.c/.h` | RTC initialization, date and time operations |
+| `timer.c/.h` | Timer initialization and timing operations |
+| `uart.c/.h` | UART0 communication and visitor event logging |
+| `visitor.c/.h` | Visitor entry, exit, occupancy and duration management |
+
+*The source files are organized according to their respective hardware interfaces and system functionalities.*
 
 
 *Add only the source files that are actually part of your implementation.*
