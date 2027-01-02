@@ -1,0 +1,515 @@
+
+------------------------------
+
+SWITCH TIMEOUT02/12/2026 18:31:33 | SWITCH WAIT TIMEOUT
+
+------------------------------
+
+18:31:35 WED    
+02/12/2026 IN:00
+                  SMART GATE            
+02/12/2026 18:30:00 | SMARTGATE READY
+
+------------------------------
+
+SMARTGATE
+SYSTEM READY
+------------------------------
+
+18:30:01 WED    
+02/12/2026 IN:00
+------------------------------
+
+ENTER VISITOR ID
+1001
+------------------------------
+
+ID:1001 ENTRY OK
+VISITORS IN:01  02/12/2026 18:30:09 | ID=1001 ENTRY | INSIDE=01
+
+------------------------------
+
+18:30:11 WED    
+02/12/2026 IN:01
+------------------------------
+
+ENTER VISITOR ID
+100002/12/2026 18:30:25 | ID=1000 UNAUTHORIZED
+
+------------------------------
+
+INVALID ID
+------------------------------
+
+18:30:27 WED    
+02/12/2026 IN:01
+------------------------------
+
+SW1 STUCK02/12/2026 18:30:34 | SW1 RELEASE TIMEOUT
+
+------------------------------
+
+18:30:35 WED    
+02/12/2026 IN:01
+------------------------------
+
+ENTER VISITOR ID
+1002
+------------------------------
+
+ID:1002 ENTRY OK
+VISITORS IN:02  02/12/2026 18:30:50 | ID=1002 ENTRY | INSIDE=02
+
+------------------------------
+
+18:30:52 WED    
+02/12/2026 IN:02
+------------------------------
+
+ENTER VISITOR ID
+1004
+------------------------------
+
+ID:1004 ENTRY OK
+VISITORS IN:03  02/12/2026 18:31:04 | ID=1004 ENTRY | INSIDE=03
+
+------------------------------
+
+18:31:06 WED    
+02/12/2026 IN:03
+------------------------------
+
+SW1 STUCK02/12/2026 18:31:08 | SW1 RELEASE TIMEOUT
+
+------------------------------
+
+18:31:09 WED    
+02/12/2026 IN:03
+------------------------------
+
+SW1 STUCK02/12/2026 18:31:19 | SW1 RELEASE TIMEOUT
+
+------------------------------
+
+18:31:20 WED    
+02/12/2026 IN:03
+------------------------------
+
+SW1 STUCK02/12/2026 18:31:23 | SW1 RELEASE TIMEOUT
+
+------------------------------
+
+18:31:24 WED    
+02/12/2026 IN:03
+------------------------------
+
+SW1 STUCK02/12/2026 18:31:37 | SW1 RELEASE TIMEOUT
+
+------------------------------
+
+18:31:38 WED    
+02/12/2026 IN:03
+------------------------------
+
+ENTER VISITOR ID
+1005
+------------------------------
+
+ID:1005 ENTRY OK
+VISITORS IN:04  02/12/2026 18:31:47 | ID=1005 ENTRY | INSIDE=04
+
+------------------------------
+
+18:31:49 WED    
+02/12/2026 IN:04
+------------------------------
+
+ENTER VISITOR ID
+1003
+------------------------------
+
+ID:1003 ENTRY OK
+VISITORS IN:05  02/12/2026 18:31:55 | ID=1003 ENTRY | INSIDE=05
+
+------------------------------
+
+18:31:57 WED    
+02/12/2026 IN:05
+------------------------------
+
+ENTER VISITOR ID
+1009
+------------------------------
+
+ID:1009 ENTRY OK
+VISITORS IN:06  02/12/2026 18:32:52 | ID=1009 ENTRY | INSIDE=06
+
+------------------------------
+
+18:32:54 WED    
+02/12/2026 IN:06
+------------------------------
+
+ENTER VISITOR ID
+1009
+------------------------------
+
+ID:1009 EXIT OK
+VISITORS IN:05  02/12/2026 18:33:13 | ID=1009 EXIT | DURATION=00:00:22 | INSIDE=05
+
+------------------------------
+
+VISIT DURATION
+00:00:22
+------------------------------
+
+18:33:18 WED    
+02/12/2026 IN:05
+------------------------------
+
+ENTER VISITOR ID
+1003
+------------------------------
+
+ID:1003 EXIT OK
+VISITORS IN:04  02/12/2026 18:33:27 | ID=1003 EXIT | DURATION=00:01:32 | INSIDE=04
+
+------------------------------
+
+VISIT DURATION
+00:01:32
+------------------------------
+
+18:33:31 WED    
+02/12/2026 IN:04
+------------------------------
+
+ENTER VISITOR ID
+1002
+------------------------------
+
+ID:1002 EXIT OK
+VISITORS IN:03  02/12/2026 18:33:48 | ID=1002 EXIT | DURATION=00:02:58 | INSIDE=03
+
+------------------------------
+
+VISIT DURATION
+00:02:58
+------------------------------
+
+18:33:52 WED    
+02/12/2026 IN:03
+------------------------------
+
+ENTER VISITOR ID
+1004
+------------------------------
+
+ID:1004 EXIT OK
+VISITORS IN:02  02/12/2026 18:34:00 | ID=1004 EXIT | DURATION=00:02:55 | INSIDE=02
+
+------------------------------
+
+VISIT DURATION
+00:02:55
+------------------------------
+
+18:34:04 WED    
+02/12/2026 IN:0202/12/2026 18:34:15 | EINT1 ADMIN REQUEST
+
+------------------------------
+
+ENTER AD PASSWORD
+****
+------------------------------
+
+WRONG PASSWORD
+ATTEMPTS LEFT:2
+------------------------------
+
+ENTER AD PASSWORD
+****
+------------------------------
+
+ACCESS GRANTED
+ADMIN MODE
+===== VISITOR RECORDS =====
+ID=1001 | STATUS=INSIDE
+ID=1002 | STATUS=OUTSIDE
+ID=1003 | STATUS=OUTSIDE
+ID=1004 | STATUS=OUTSIDE
+ID=1005 | STATUS=INSIDE
+ID=1006 | STATUS=OUTSIDE
+ID=1007 | STATUS=OUTSIDE
+ID=1008 | STATUS=OUTSIDE
+ID=1009 | STATUS=OUTSIDE
+ID=1010 | STATUS=OUTSIDE
+TOTAL INSIDE=2
+===========================
+02/12/2026 18:34:27 | RTC EDIT DENIED
+
+------------------------------
+
+RTC EDIT DENIED
+VISITORS INSIDE02/12/2026 18:34:30 | ADMIN SESSION CLOSED
+
+------------------------------
+
+18:34:30 WED    
+02/12/2026 IN:02
+------------------------------
+
+ENTER VISITOR ID
+1004
+------------------------------
+
+NOT INSIDE02/12/2026 18:34:54 | ID=1004 INVALID EXIT
+
+------------------------------
+
+18:34:56 WED    
+02/12/2026 IN:02
+------------------------------
+
+SW2 STUCK02/12/2026 18:35:11 | SW2 RELEASE TIMEOUT
+
+------------------------------
+
+18:35:12 WED    
+02/12/2026 IN:02
+------------------------------
+
+ENTER VISITOR ID
+1005
+------------------------------
+
+ID:1005 EXIT OK
+VISITORS IN:01  02/12/2026 18:35:26 | ID=1005 EXIT | DURATION=00:03:39 | INSIDE=01
+
+------------------------------
+
+VISIT DURATION
+00:03:39
+------------------------------
+
+18:35:30 WED    
+02/12/2026 IN:01
+------------------------------
+
+ENTER VISITOR ID
+1001
+------------------------------
+
+ID:1001 EXIT OK
+VISITORS IN:00  02/12/2026 18:35:39 | ID=1001 EXIT | DURATION=00:05:30 | INSIDE=00
+
+------------------------------
+
+VISIT DURATION
+00:05:30
+------------------------------
+
+18:35:43 WED    
+02/12/2026 IN:0002/12/2026 18:35:48 | EINT1 ADMIN REQUEST
+
+------------------------------
+
+ENTER AD PASSWORD
+****
+------------------------------
+
+ACCESS GRANTED
+ADMIN MODE
+===== VISITOR RECORDS =====
+ID=1001 | STATUS=OUTSIDE
+ID=1002 | STATUS=OUTSIDE
+ID=1003 | STATUS=OUTSIDE
+ID=1004 | STATUS=OUTSIDE
+ID=1005 | STATUS=OUTSIDE
+ID=1006 | STATUS=OUTSIDE
+ID=1007 | STATUS=OUTSIDE
+ID=1008 | STATUS=OUTSIDE
+ID=1009 | STATUS=OUTSIDE
+ID=1010 | STATUS=OUTSIDE
+TOTAL INSIDE=0
+===========================
+
+------------------------------
+
+1.DATE  2.TIME
+D.EXIT
+------------------------------
+
+SET DATE DDMMYYYY
+2312202202/12/2026 18:36:09 | ADMIN SESSION CLOSED
+
+------------------------------
+
+18:36:09 WED    
+02/12/2026 IN:0002/12/2026 18:36:17 | EINT1 ADMIN REQUEST
+
+------------------------------
+
+ENTER AD PASSWORD
+****
+------------------------------
+
+ACCESS GRANTED
+ADMIN MODE
+===== VISITOR RECORDS =====
+ID=1001 | STATUS=OUTSIDE
+ID=1002 | STATUS=OUTSIDE
+ID=1003 | STATUS=OUTSIDE
+ID=1004 | STATUS=OUTSIDE
+ID=1005 | STATUS=OUTSIDE
+ID=1006 | STATUS=OUTSIDE
+ID=1007 | STATUS=OUTSIDE
+ID=1008 | STATUS=OUTSIDE
+ID=1009 | STATUS=OUTSIDE
+ID=1010 | STATUS=OUTSIDE
+TOTAL INSIDE=0
+===========================
+
+------------------------------
+
+1.DATE  2.TIME
+D.EXIT
+------------------------------
+
+SET DATE DDMMYYYY
+23122026
+------------------------------
+
+DATE UPDATED23/12/2026 18:36:34 | ADMIN SESSION CLOSED
+
+------------------------------
+
+18:36:35 WED    
+23/12/2026 IN:0023/12/2026 18:36:38 | EINT1 ADMIN REQUEST
+
+------------------------------
+
+ENTER AD PASSWORD
+****
+------------------------------
+
+ACCESS GRANTED
+ADMIN MODE
+===== VISITOR RECORDS =====
+ID=1001 | STATUS=OUTSIDE
+ID=1002 | STATUS=OUTSIDE
+ID=1003 | STATUS=OUTSIDE
+ID=1004 | STATUS=OUTSIDE
+ID=1005 | STATUS=OUTSIDE
+ID=1006 | STATUS=OUTSIDE
+ID=1007 | STATUS=OUTSIDE
+ID=1008 | STATUS=OUTSIDE
+ID=1009 | STATUS=OUTSIDE
+ID=1010 | STATUS=OUTSIDE
+TOTAL INSIDE=0
+===========================
+
+------------------------------
+
+1.DATE  2.TIME
+D.EXIT
+------------------------------
+
+SET TIME HHMMSS
+095455
+------------------------------
+
+TIME UPDATED23/12/2026 09:54:57 | ADMIN SESSION CLOSED
+
+------------------------------
+
+09:54:57 WED    
+23/12/2026 IN:0023/12/2026 09:55:00 | EINT1 ADMIN REQUEST
+
+------------------------------
+
+ENTER AD PASSWORD
+****
+------------------------------
+
+WRONG PASSWORD
+ATTEMPTS LEFT:2
+------------------------------
+
+ENTER AD PASSWORD
+****
+------------------------------
+
+WRONG PASSWORD
+ATTEMPTS LEFT:1
+------------------------------
+
+ENTER AD PASSWORD
+****
+------------------------------
+
+WRONG PASSWORD
+ATTEMPTS LEFT:0
+------------------------------
+
+ADMIN LOCKED
+FOR 30 SECONDS23/12/2026 09:55:20 | ADMIN SESSION CLOSED
+
+------------------------------
+
+09:55:20 WED    
+23/12/2026 IN:0023/12/2026 09:55:22 | EINT1 ADMIN REQUEST
+
+------------------------------
+
+ADMIN LOCKED
+WAIT 30 SECONDS23/12/2026 09:55:24 | ADMIN SESSION CLOSED
+
+------------------------------
+
+09:55:24 WED    
+23/12/2026 IN:00
+------------------------------
+
+SWITCH TIMEOUT23/12/2026 09:55:55 | SWITCH WAIT TIMEOUT
+
+------------------------------
+
+09:55:56 WED    
+23/12/2026 IN:00
+------------------------------
+
+SWITCH TIMEOUT23/12/2026 09:56:26 | SWITCH WAIT TIMEOUT
+23/12/2026 09:56:26 | EINT1 ADMIN REQUEST
+
+------------------------------
+
+ENTER AD PASSWORD
+****
+------------------------------
+
+ACCESS GRANTED
+ADMIN MODE
+===== VISITOR RECORDS =====
+ID=1001 | STATUS=OUTSIDE
+ID=1002 | STATUS=OUTSIDE
+ID=1003 | STATUS=OUTSIDE
+ID=1004 | STATUS=OUTSIDE
+ID=1005 | STATUS=OUTSIDE
+ID=1006 | STATUS=OUTSIDE
+ID=1007 | STATUS=OUTSIDE
+ID=1008 | STATUS=OUTSIDE
+ID=1009 | STATUS=OUTSIDE
+ID=1010 | STATUS=OUTSIDE
+TOTAL INSIDE=0
+===========================
+
+------------------------------
+
+1.DATE  2.TIME
+D.EXIT23/12/2026 09:56:36 | ADMIN SESSION CLOSED
+
+------------------------------
+
+09:56:36 WED    
+23/12/2026 IN:00
